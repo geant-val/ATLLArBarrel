@@ -35,7 +35,7 @@ void ATLLArBarrelAnalysis(){
     double piEnergies[piFilesNo]{20.,50.,100.,150.,200.}; //GeV
     double piInt[piFilesNo]{0.,0.,0.,0.,0.};
 
-    TRandom rndm;
+    // TRandom rndm; // Disabled with the historical displacement block below.
 
     //Loop over events of gamma run
     //
@@ -50,6 +50,18 @@ void ATLLArBarrelAnalysis(){
         //Find index of vector max (middle layer)
         //
         auto MiddleMax = std::distance(Middle->begin(),(std::max_element(Middle->begin(),Middle->end())));
+
+        /*
+        Historical random displacement, intentionally disabled.
+
+        This code was wrong: the chained comparison
+        `0.03 < seed < 0.06` does not express a numeric interval in C++.
+        More importantly, the physical idea is undocumented and unclear. It
+        moves the calculation centre only in the negative phi/eta directions
+        and changes Rphi and Reta by construction. Keep the hottest cell as the
+        calculation centre unless a documented, symmetric, and validated
+        detector-resolution model is provided.
+
         auto seed = rndm.Rndm();
         if(seed<0.03){
             MiddleMax=MiddleMax-1*MiddleEtasPerRow;
@@ -57,6 +69,8 @@ void ATLLArBarrelAnalysis(){
         if(0.03<seed<0.06){
             MiddleMax=MiddleMax-1;
         }
+        */
+
         //std::cout<<MiddleMax<<std::endl;
         //if(MiddleMax!=271) continue; //exclude events where max is not centered in hit 271
 

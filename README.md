@@ -17,6 +17,7 @@ A Geant4 simulation of the ATLAS LAr Barrel beam test setup.<br />
     <li><a href="#authors-and-contacts">Authors and contacts</a></li>
     <li><a href="#presentations">Presentations</a></li>
     <li><a href="#available-datasets-and-analyses">Available datasets and analyses</a></li>
+    <li><a href="#analysis-caveat-disabled-random-cluster-centre-displacement">Analysis caveat: disabled random cluster-centre displacement</a></li>
     <li>
       <a href="#how-to">How to</a>
       <ul>
@@ -53,7 +54,21 @@ Ask authors for access to datasets.
 
 | ATLLArBarrel     | Reproduce data | Reproduce analysis | Comments     |
 | -------------    | ----------     | -----------        | -----------  |
-| v0.3 <br /> Dataset #1 <br /> tag 0.3_1 | Geant4-11.1 <br /> ALLArBarrel v0.3 <br /> ./ATLLArBarrel -m runcards/run_gps.mac -pl FTFP_BERT -t 8 | root -l v0.3/ATLLArBarrelAnalysis.c | Preliminary esults for gamma and pi-, assuming run_gps_output/ is alongside root macro. Created on 15/05/2023. |
+| v0.3 <br /> Dataset #1 <br /> tag 0.3_1 | Geant4-11.1 <br /> ALLArBarrel v0.3 <br /> ./ATLLArBarrel -m runcards/run_gps.mac -pl FTFP_BERT -t 8 | root -l v0.3/ATLLArBarrelAnalysis.c | Preliminary results for gamma and pi-, assuming run_gps_output/ is alongside root macro. Created on 15/05/2023. See the analysis caveat below. |
+
+### Analysis caveat: disabled random cluster-centre displacement
+
+The v0.3 analysis contains a
+[commented historical displacement block](./analysis/v0.3/ATLLArBarrelAnalysis.c#L52-L74)
+next to the middle-layer maximum-cell calculation. The block previously moved
+the Rphi/Reta calculation centre for a random subset of events.
+
+The displacement is disabled because its original chained comparison,
+`0.03 < seed < 0.06`, is incorrect C++, its one-sided negative-phi/negative-eta
+movement has no documented physical motivation, and it modifies Rphi and Reta
+by construction. The analysis now keeps the hottest middle-layer cell as the
+calculation centre. Do not re-enable this code without a documented, symmetric,
+and independently validated detector-resolution model.
 
 <!--How to-->
 ## How to
