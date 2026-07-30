@@ -286,7 +286,7 @@ G4LogicalVolume* LArBarrelConstruction::GetEnvelope() {
 
     // Define Material GTEN_epoxy  ( C8 H14 O4 )
     //density = m_parameters->GetValue("LArEMBEpoxyVolumicMass");
-    density = 1.8*g/cm; //from atlas fb and MySqlEMB.cxx
+    density = 1.8*g/cm3; // From ATLAS and MySqlEMB.cxx.
     dGten = density;
     G4Material * Gten = new G4Material(name="Gten", density, ncomponents=3);
     Gten->AddElement(elH,natoms=14); 
