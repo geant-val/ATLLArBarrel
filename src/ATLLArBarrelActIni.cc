@@ -12,7 +12,7 @@
 #include "ATLLArBarrelPriGenAct.hh"
 #include "ATLLArBarrelRunAction.hh"
 #include "ATLLArBarrelEventAction.hh"
-#include "ATLLArBarrelTrackingAction.hh"
+#include "ATLLArBarrelSteppingAction.hh"
 
 ATLLArBarrelActIni::ATLLArBarrelActIni( )
     : G4VUserActionInitialization(){}
@@ -35,7 +35,7 @@ void ATLLArBarrelActIni::Build() const {
     ATLLArBarrelEventAction* EventAction = new ATLLArBarrelEventAction();
     SetUserAction( new ATLLArBarrelPriGenAct );
     SetUserAction( new ATLLArBarrelRunAction(EventAction));
-    SetUserAction( new ATLLArBarrelTrackingAction(EventAction) );
+    SetUserAction( new ATLLArBarrelSteppingAction(EventAction) );
     SetUserAction( EventAction );
 }
 
